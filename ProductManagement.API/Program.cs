@@ -5,6 +5,7 @@ using ProductManagement.API.Data;
 using ProductManagement.API.ErrorHandling;
 using ProductManagement.API.Middleware;
 using ProductManagement.API.Services;
+using ProductManagement.API.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,7 +21,8 @@ builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<ValidationExceptionHandler>();
 builder.Services.AddExceptionHandler<NotFoundExceptionHandler>();
-builder.Services.AddExceptionHandler<GlobalExceptionHandler>(); // останній
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddScoped<IProductRepository, ProductRepository>();
 
 builder.Services.AddHttpLogging(options =>
 {
